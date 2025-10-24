@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGAVERSE - Super Ekotizim Platforma</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">MEGAVERSE</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="showHome()" class="nav-link active">Bosh sahifa</a>
+                <a href="#" onclick="showModule('education')" class="nav-link">O'qish</a>
+                <a href="#" onclick="showModule('work')" class="nav-link">Ish</a>
+                <a href="#" onclick="showModule('finance')" class="nav-link">Moliya</a>
+                <a href="#" onclick="showModule('gaming')" class="nav-link">O'yin</a>
+                <a href="#" onclick="showModule('marketplace')" class="nav-link">Bozor</a>
+            </div>
+            <div class="user-profile">
+                <img src="https://via.placeholder.com/40" alt="Profil" class="profile-img">
+                <span class="user-name">Foydalanuvchi</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <h1 class="hero-title">MEGAVERSE</h1>
+                    <p class="hero-subtitle">Super Ekotizim Platforma - Bir joyda hamma narsani qil</p>
+                    <p class="hero-description">O'qish, ishlash, pul topish, o'yin o'ynash va investitsiya qilish - hamma bir platformada!</p>
+                </div>
+                <div class="hero-grid">
+                    <div class="hero-card" onclick="showModule('education')">
+                        <div class="card-icon">📚</div>
+                        <h3>O'QISH</h3>
+                        <p>Yangi kasb o'rganing</p>
+                    </div>
+                    <div class="hero-card" onclick="showModule('work')">
+                        <div class="card-icon">💼</div>
+                        <h3>ISH</h3>
+                        <p>Freelance yoki startup</p>
+                    </div>
+                    <div class="hero-card" onclick="showModule('finance')">
+                        <div class="card-icon">💰</div>
+                        <h3>MOLIYA</h3>
+                        <p>Fiat, Kripto, Token</p>
+                    </div>
+                    <div class="hero-card" onclick="showModule('gaming')">
+                        <div class="card-icon">🎮</div>
+                        <h3>O'YIN</h3>
+                        <p>O'yna va hordiq chiqar</p>
+                    </div>
+                    <div class="hero-card" onclick="showModule('marketplace')">
+                        <div class="card-icon">🛍️</div>
+                        <h3>BOZOR</h3>
+                        <p>Sotib ol va cashback ol</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Education Module -->
+        <div id="education" class="page">
+            <div class="module-header">
+                <h2>📚 O'QI SH MODULI</h2>
+                <p>Yangi kasb o'rganing va bilim olang</p>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="educationSearch" placeholder="Kurs qidiring..." onkeyup="filterEducation()">
+                <select id="educationFilter" onchange="filterEducation()">
+                    <option value="">Barcha darajalar</option>
+                    <option value="Boshlang'ich">Boshlang'ich</option>
+                    <option value="O'rta">O'rta</option>
+                    <option value="Yuqori">Yuqori</option>
+                </select>
+            </div>
+            <div id="educationList" class="courses-grid">
+                <!-- Kurslar shu yerga qo'shiladi -->
+            </div>
+        </div>
+
+        <!-- Work Module -->
+        <div id="work" class="page">
+            <div class="module-header">
+                <h2>💼 ISH MODULI</h2>
+                <p>Freelance va startup imkoniyatlari</p>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="workSearch" placeholder="Ish qidiring..." onkeyup="filterWork()">
+                <select id="workFilter" onchange="filterWork()">
+                    <option value="">Barcha turlar</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Full-time">Full-time</option>
+                    <option value="Part-time">Part-time</option>
+                </select>
+            </div>
+            <div id="workList" class="jobs-grid">
+                <!-- Ishlar shu yerga qo'shiladi -->
+            </div>
+        </div>
+
+        <!-- Finance Module -->
+        <div id="finance" class="page">
+            <div class="module-header">
+                <h2>💰 MOLIYA MODULI</h2>
+                <p>Hamjamiyat, Kripto va Investitsiya</p>
+            </div>
+            <div class="finance-tabs">
+                <button class="tab-btn active" onclick="switchFinanceTab('wallet')">Hamjamiyat</button>
+                <button class="tab-btn" onclick="switchFinanceTab('crypto')">Kripto</button>
+                <button class="tab-btn" onclick="switchFinanceTab('investment')">Investitsiya</button>
+            </div>
+            <div id="financeContent" class="finance-content">
+                <!-- Moliya ma'lumotlari shu yerga qo'shiladi -->
+            </div>
+        </div>
+
+        <!-- Gaming Module -->
+        <div id="gaming" class="page">
+            <div class="module-header">
+                <h2>🎮 O'YIN MODULI</h2>
+                <p>O'yna, hordiq chiqar va reyting jadvali</p>
+            </div>
+            <div class="gaming-tabs">
+                <button class="tab-btn active" onclick="switchGamingTab('games')">O'yinlar</button>
+                <button class="tab-btn" onclick="switchGamingTab('leaderboard')">Reyting Jadvali</button>
+                <button class="tab-btn" onclick="switchGamingTab('rewards')">Hordiqlar</button>
+            </div>
+            <div id="gamingContent" class="gaming-content">
+                <!-- O'yinlar shu yerga qo'shiladi -->
+            </div>
+        </div>
+
+        <!-- Marketplace Module -->
+        <div id="marketplace" class="page">
+            <div class="module-header">
+                <h2>🛍️ BOZOR MODULI</h2>
+                <p>Mahsulotlar, Cashback va Reyting</p>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="marketplaceSearch" placeholder="Mahsulot qidiring..." onkeyup="filterMarketplace()">
+                <select id="marketplaceFilter" onchange="filterMarketplace()">
+                    <option value="">Barcha kategoriyalar</option>
+                    <option value="Texnika">Texnika</option>
+                    <option value="Kiyim">Kiyim</option>
+                    <option value="Kitoblar">Kitoblar</option>
+                    <option value="Aksessuarlar">Aksessuarlar</option>
+                </select>
+            </div>
+            <div id="marketplaceList" class="products-grid">
+                <!-- Mahsulotlar shu yerga qo'shiladi -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 MEGAVERSE - Super Ekotizim Platforma. Barcha huquqlar himoyalangan.</p>
+            <div class="footer-links">
+                <a href="#">Shartlar</a>
+                <a href="#">Maxfiylik</a>
+                <a href="#">Bog'lanish</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
